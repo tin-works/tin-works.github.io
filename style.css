@@ -28,3 +28,10 @@ h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0 0 .5rem; letter-spacing: -
 p { font-size: 1.25rem; margin: 0; }
 
 a { color: var(--accent); }
+
+.logo { display: block; width: 160px; height: auto; margin: 0 auto 1rem; }
+
+/* The logo is black line art on a transparent background: lighten it in dark mode. */
+@media (prefers-color-scheme: dark) {
+  .logo { filter: invert(1); }
+}
