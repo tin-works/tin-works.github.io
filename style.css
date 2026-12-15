@@ -1,0 +1,76 @@
+:root {
+  --bg: #fbfbfa;
+  --fg: #1d2125;
+  --muted: #5b636b;
+  --tin: #8a9499;
+  --accent: #2f6f8f;
+  --alt: #eef1f2;
+  --border: #dde2e5;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181b;
+    --fg: #e7eaec;
+    --muted: #9aa3aa;
+    --accent: #7cb7d4;
+    --alt: #1c2024;
+    --border: #2c3237;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.brand {
+  display: flex; align-items: center; gap: .5rem;
+  font-weight: 700; font-size: 1.15rem; color: var(--fg); text-decoration: none;
+}
+nav { display: flex; gap: 1.25rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--fg); }
+
+section { padding: 4rem 0; }
+section.alt { background: var(--alt); }
+
+.hero { padding: 6rem 0 5rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 1rem; max-width: 18ch; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 55ch; }
+
+.button {
+  display: inline-block; margin-top: 1rem; padding: .7rem 1.3rem;
+  background: var(--accent); color: #fff; border-radius: var(--radius);
+  text-decoration: none; font-weight: 600;
+}
+@media (prefers-color-scheme: dark) { .button { color: #0d1114; } }
+
+h2 { font-size: 1.6rem; margin: 0 0 1.5rem; }
+
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.4rem; background: var(--bg); }
+.card h3 { margin: 0 0 .5rem; }
+.card p { margin: 0; color: var(--muted); }
+
+.projects { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.projects li { padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.projects a { font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
+.projects span { display: block; color: var(--muted); }
+
+.site-footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: .9rem; }
